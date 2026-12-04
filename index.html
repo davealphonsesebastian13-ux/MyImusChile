@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff3e8">
+  <meta name="description" content="MyImus — connect, communicate and discover.">
+  <title>MyImus</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MyImus home">My<span>Imus</span></a>
+      <div class="top-actions">
+        <button class="icon-button" data-action="search" aria-label="Search">⌕</button>
+        <button class="icon-button notification-button" data-page="notifications" aria-label="Notifications">♧<i id="notification-dot"></i></button>
+        <button class="avatar avatar-small" data-page="profile" aria-label="Profile">M</button>
+      </div>
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <section class="welcome-strip">
+        <div><p class="eyebrow">YOUR COMMUNITY, YOUR SPACE</p><h1>Good things happen<br><em>when we connect.</em></h1></div>
+        <div class="sun-art" aria-hidden="true">☀</div>
+      </section>
+      <section id="page-content" aria-live="polite"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="people"><span>♧</span><small>People</small></button>
+      <button class="nav-item compose-nav" data-action="new-post" aria-label="Create post"><span>＋</span><small>Post</small></button>
+      <button class="nav-item" data-page="messages"><span>▤</span><small>Chats</small></button>
+      <button class="nav-item" data-page="profile"><span>◎</span><small>Profile</small></button>
+    </nav>
+  </div>
+
+  <dialog id="auth-dialog" class="modal">
+    <form method="dialog" class="modal-card auth-card" id="auth-form">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <div class="modal-brand">My<span>Imus</span></div>
+      <p class="eyebrow">WELCOME TO YOUR COMMUNITY</p>
+      <h2 id="auth-title">Log in</h2>
+      <p class="muted" id="auth-subtitle">Pick up where you left off.</p>
+      <label>Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
+      <label id="name-field" class="hidden">Your name<input id="auth-name" type="text" autocomplete="name" placeholder="Display name"></label>
+      <button class="primary-button full" id="auth-submit" type="submit">Log in</button>
+      <p class="auth-switch"><span id="auth-switch-copy">New to MyImus?</span> <button type="button" class="text-button" id="auth-switch">Create an account</button></p>
+      <p class="fine-print">Demo mode is available until you connect your own Supabase project.</p>
+      <p id="auth-error" class="error-message" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="post-dialog" class="modal">
+    <form method="dialog" class="modal-card" id="post-form">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">SHARE A MOMENT</p><h2>Create a post</h2>
+      <textarea id="post-text" rows="5" maxlength="1000" placeholder="What's happening?"></textarea>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="publish-post" value="default">Publish</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="message-dialog" class="modal">
+    <form method="dialog" class="modal-card" id="message-form">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">SAY HELLO</p><h2 id="message-title">New message</h2>
+      <textarea id="message-text" rows="4" maxlength="2000" placeholder="Write a message..." required></textarea>
+      <div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="send-message" value="default">Send</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
